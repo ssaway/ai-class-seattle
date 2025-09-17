@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CS 151: Programming with Python - Interactive Syllabus</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: white;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        .container {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        .sidebar {
+            width: 300px;
+            background: linear-gradient(180deg, #800020 0%, #4169E1 100%);
+            color: white;
+            padding: 20px;
+            position: fixed;
+            height: 100vh;
+            overflow-y: auto;
+            box-shadow: 2px 0 5px rgba(0,0,0,0.1);
+        }
+
+        .sidebar h2 {
+            margin-bottom: 20px;
+            font-size: 1.2rem;
+            text-align: center;
+            border-bottom: 2px solid rgba(255,255,255,0.3);
+            padding-bottom: 10px;
+        }
+
+        .nav-item {
+            display: block;
+            padding: 12px 15px;
+            margin: 5px 0;
+            text-decoration: none;
+            color: white;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            background: rgba(255,255,255,0.1);
+        }
+
+        .nav-item:hover {
+            background: rgba(255,255,255,0.2);
+            transform: translateX(5px);
+        }
+
+        .nav-item.active {
+            background: rgba(255,255,255,0.3);
+            font-weight: bold;
+        }
+
+        .content {
+            margin-left: 300px;
+            padding: 20px 40px;
+            width: calc(100% - 300px);
+        }
+
+        .section {
+            display: none;
+            animation: fadeIn 0.5s ease-in;
+        }
+
+        .section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .header {
+            background: linear-gradient(135deg, #800020, #4169E1);
+            color: white;
+            padding: 30px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+
+        .header .credits {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+
+        h2 {
+            color: #800020;
+            border-bottom: 3px solid #4169E1;
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+            font-size: 1.8rem;
+        }
+
+        h3 {
+            color: #4169E1;
+            margin: 20px 0 10px 0;
+            font-size: 1.3rem;
+        }
+
+        .info-card {
+            background: #f8f9ff;
+            border-left: 4px solid #4169E1;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 5px;
+        }
+
+        .faculty-info {
+            background: linear-gradient(135deg, #800020, #4169E1);
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+        }
+
+        .grading-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .grading-table th,
+        .grading-table td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .grading-table th {
+            background: #4169E1;
+            color: white;
+        }
+
+        .grading-table tr:nth-child(even) {
+            background: #f8f9ff;
+        }
+
+        .assignment-card {
+            background: white;
+            border: 1px solid #ddd;
+            border-radius: 10px;
+            padding: 20px;
+            margin: 20px 0;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .assignment-card h4 {
+            color: #800020;
+            margin-bottom: 15px;
+            font-size: 1.2rem;
+        }
+
+        .outcomes-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .outcomes-list li {
+            padding: 10px;
+            margin: 5px 0;
+            background: #f8f9ff;
+            border-left: 4px solid #4169E1;
+            border-radius: 5px;
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 15px;
+            margin: 20px 0;
+        }
+
+        .skill-item {
+            background: #f8f9ff;
+            padding: 10px;
+            border-radius: 5px;
+            border-left: 3px solid #800020;
+        }
+
+        .contact-info {
+            background: #800020;
+            color: white;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 10px 0;
+        }
+
+        .progress-bar {
+            width: 100%;
+            background: #f0f0f0;
+            border-radius: 10px;
+            overflow: hidden;
+            margin: 10px 0;
+        }
+
+        .progress-fill {
+            height: 25px;
+            background: linear-gradient(90deg, #800020, #4169E1);
+            width: 0%;
+            transition: width 1s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+        }
+
+        @media (max-width: 768px) {
+            .sidebar {
+                width: 100%;
+                height: auto;
+                position: relative;
+            }
+            
+            .content {
+                margin-left: 0;
+                width: 100%;
+            }
+            
+            .container {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <nav class="sidebar">
+            <h2>Navigation</h2>
+            <a href="#" class="nav-item active" onclick="showSection('overview')">Course Overview</a>
+            <a href="#" class="nav-item" onclick="showSection('faculty')">Faculty Information</a>
+            <a href="#" class="nav-item" onclick="showSection('outcomes')">Learning Outcomes</a>
+            <a href="#" class="nav-item" onclick="showSection('concepts')">Core Concepts</a>
+            <a href="#" class="nav-item" onclick="showSection('grading')">Grading Overview</a>
+            <a href="#" class="nav-item" onclick="showSection('assignments')">Assignments</a>
+            <a href="#" class="nav-item" onclick="showSection('policies')">Course Policies</a>
+            <a href="#" class="nav-item" onclick="showSection('support')">Support Services</a>
+        </nav>
+
+        <main class="content">
+            <!-- Overview Section -->
+            <section id="overview" class="section active">
+                <div class="header">
+                    <h1>CS 151: Programming with Python</h1>
+                    <p class="credits">5 Credits | Effective: Winter 2019</p>
+                </div>
+
+                <h2>Course Description</h2>
+                <div class="info-card">
+                    <p>This course provides an introduction to programming using Python. Students learn the fundamental programming concepts of process, iteration, selection, functions, classes, and objects. Students learn to apply key data structures and algorithms in their programs. Throughout the course students work in an immersive environment creating numerous programs to exercise their knowledge.</p>
+                    <br>
+                    <p><strong>At the end of the course</strong>, students have the ability to apply programming to many common problems and a solid foundation for more advanced programming concepts and challenges.</p>
+                </div>
+
+                <h3>CityU Learning Goals</h3>
+                <div class="info-card">
+                    <p>This course supports the following City University learning goals:</p>
+                    <ul>
+                        <li>Professional competency and professional identity</li>
+                    </ul>
+                </div>
+
+                <h3>Requirements</h3>
+                <div class="info-card">
+                    <ul>
+                        <li>Access to the Internet is required</li>
+                        <li>All written assignments must be in Microsoft-Word-compatible formats</li>
+                        <li>See the library's APA Style Guide tutorial for formatting resources</li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- Faculty Section -->
+            <section id="faculty" class="section">
+                <h2>Faculty Information</h2>
+                <div class="faculty-info">
+                    <h3>Maria Schenk, M.S.</h3>
+                    <div class="contact-info">
+                        <p><strong>Email:</strong> mkschenk@cityu.edu</p>
+                        <p><strong>Phone:</strong> (360) 798-9825</p>
+                    </div>
+                </div>
+
+                <h3>Communication</h3>
+                <div class="info-card">
+                    <h4>Blackboard - Questions & Answers Discussion Forum</h4>
+                    <p>If you have a question or concern that should be heard by all of the class then, whenever possible, please post your question in the Questions & Answers Discussion Forum.</p>
+                    
+                    <h4>Email Communication</h4>
+                    <p>Please feel free to contact me with any questions or concerns. Please try contacting me by email first. I check email daily and always respond, so if you don't receive a reply, assume that I may not have received your email and either send another email or contact me by phone.</p>
+                </div>
+            </section>
+
+            <!-- Outcomes Section -->
+            <section id="outcomes" class="section">
+                <h2>Course Learning Outcomes</h2>
+                <p>In this course, learners will:</p>
+                <ul class="outcomes-list">
+                    <li>Explain a program as an organized set of instructions written in a programming language to solve a computing problem</li>
+                    <li>Plan, design, and test an application using an integrated development environment</li>
+                    <li>Develop simple programs using constants, variables, operators, data types, data structures, and simple algorithms</li>
+                    <li>Design basic program flow using sequence, iteration, and selection control structures</li>
+                    <li>Describe the relationship between data input, processing, and output</li>
+                    <li>Utilize built-in functions to obtain program input, process data, and display output</li>
+                    <li>Describe the relationship between classes and objects in object-oriented programming</li>
+                    <li>Construct classes out of properties and methods</li>
+                    <li>Instantiate objects from classes for use in object-oriented programs</li>
+                    <li>Demonstrate quality coding practices to produce documented, legible, maintainable, reusable and efficient code</li>
+                </ul>
+            </section>
+
+            <!-- Core Concepts Section -->
+            <section id="concepts" class="section">
+                <h2>Core Concepts, Knowledge, and Skills</h2>
+                <div class="skills-grid">
+                    <div class="skill-item">Access the functions in a module by importing</div>
+                    <div class="skill-item">Apply building a new string</div>
+                    <div class="skill-item">Classes of Exceptions</div>
+                    <div class="skill-item">Create a "Hello World!" program in python</div>
+                    <div class="skill-item">Create and import a Python package</div>
+                    <div class="skill-item">Create functions</div>
+                    <div class="skill-item">Define algorithms</div>
+                    <div class="skill-item">Demonstrate counting with a for loop</div>
+                    <div class="skill-item">Demonstrate class object instantiation in Python</div>
+                    <div class="skill-item">Demonstrate inheritance to reuse code</div>
+                    <div class="skill-item">Demonstrate methods of expressing algorithms</div>
+                    <div class="skill-item">Demonstrate object methods in code</div>
+                    <div class="skill-item">Demonstrate parameters and return values</div>
+                    <div class="skill-item">Describe a Class</div>
+                    <div class="skill-item">Describe inheritance</div>
+                    <div class="skill-item">Describe basic List methods</div>
+                    <div class="skill-item">Explain List, Tuple, and Dictionary</div>
+                    <div class="skill-item">Explain string immutability</div>
+                    <div class="skill-item">File handling operations</div>
+                    <div class="skill-item">Exception handling</div>
+                    <div class="skill-item">Use Standard Library functions</div>
+                    <div class="skill-item">Object-oriented programming concepts</div>
+                </div>
+            </section>
+
+            <!-- Grading Section -->
+            <section id="grading" class="section">
+                <h2>Overview of Course Grading</h2>
+                <div class="info-card">
+                    <p>The grades earned for the course will be derived using City University of Seattle's decimal grading system, based on the following:</p>
+                </div>
+
+                <table class="grading-table">
+                    <thead>
+                        <tr>
+                            <th>Assignment</th>
+                            <th>Percentage of Final Grade</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Assignment 1: Core Objects, Variables, and IO</td>
+                            <td>10%</td>
+                        </tr>
+                        <tr>
+                            <td>Assignment 2: Conditional Statements and Iterative Statements</td>
+                            <td>10%</td>
+                        </tr>
+                        <tr>
+                            <td>Assignment 3: Structured Programming and Functions</td>
+                            <td>15%</td>
+                        </tr>
+                        <tr>
+                            <td>Assignment 4: Data Processing and Exception Handling</td>
+                            <td>15%</td>
+                        </tr>
+                        <tr>
+                            <td>Assignment 5: Object Oriented Programming</td>
+                            <td>20%</td>
+                        </tr>
+                        <tr>
+                            <td>Chapter Quizzes</td>
+                            <td>10%</td>
+                        </tr>
+                        <tr>
+                            <td>Instructor Determined Activities</td>
+                            <td>20%</td>
+                        </tr>
+                        <tr style="font-weight: bold; background: #4169E1; color: white;">
+                            <td>TOTAL</td>
+                            <td>100%</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div id="gradeProgress">
+                    <h3>Grade Distribution Visualization</h3>
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="progressBar">0%</div>
+                    </div>
+                    <button onclick="animateGrading()" style="background: #4169E1; color: white; border: none; padding: 10px 20px; border-radius: 5px; cursor: pointer; margin-top: 10px;">View Grade Distribution</button>
+                </div>
+            </section>
+
+            <!-- Assignments Section -->
+            <section id="assignments" class="section">
+                <h2>Course Assignments</h2>
+
+                <div class="assignment-card">
+                    <h4>Assignment 1 – Core Objects, Variables, and IO (10%)</h4>
+                    <p><strong>Instructions:</strong> 10 to 25 sequential instructions (excluding comments)</p>
+                    <p><strong>Concepts:</strong> Core Objects, Variables, Input and Output</p>
+                    <p><strong>Requirements:</strong> Complete Programming Lifecycle Process with debugging log and reflection</p>
+                </div>
+
+                <div class="assignment-card">
+                    <h4>Assignment 2 – Conditional Statements and Iterative Statements (10%)</h4>
+                    <p><strong>Instructions:</strong> 15 to 40 instructions (excluding comments)</p>
+                    <p><strong>Concepts:</strong> Sequential, conditional, and/or iterative programming structures</p>
+                    <p><strong>Requirements:</strong> Complete Programming Lifecycle Process with debugging log and reflection</p>
+                </div>
+
+                <div class="assignment-card">
+                    <h4>Assignment 3 – Structured Programming and Functions (15%)</h4>
+                    <p><strong>Instructions:</strong> 15 to 40 instructions (excluding comments)</p>
+                    <p><strong>Concepts:</strong> Sequential, conditional, iterative structures, and functions</p>
+                    <p><strong>Requirements:</strong> Complete Programming Lifecycle Process with debugging log and reflection</p>
+                </div>
+
+                <div class="assignment-card">
+                    <h4>Assignment 4 – Data Processing and Exception Handling (15%)</h4>
+                    <p><strong>Instructions:</strong> 20 to 50 instructions (excluding comments)</p>
+                    <p><strong>Concepts:</strong> File reading/processing/outputting, Exception Handling</p>
+                    <p><strong>Requirements:</strong> Complete Programming Lifecycle Process with debugging log and reflection</p>
+                </div>
+
+                <div class="assignment-card">
+                    <h4>Assignment 5 – Object Oriented Programming (20%)</h4>
+                    <p><strong>Instructions:</strong> 20 to 50 instructions (excluding comments)</p>
+                    <p><strong>Concepts:</strong> Classes, Objects, Inheritance</p>
+                    <p><strong>Requirements:</strong> Complete Programming Lifecycle Process with debugging log and reflection</p>
+                    <p><strong>Note:</strong> Extra credit may be offered for additional relevant functionality</p>
+                </div>
+
+                <div class="assignment-card">
+                    <h4>Chapter Quizzes (10%)</h4>
+                    <p>Five quizzes consisting of multiple choice or matching questions testing foundational programming concepts</p>
+                </div>
+
+                <div class="assignment-card">
+                    <h4>Discussion Board Activities (20%)</h4>
+                    <p>Activities supporting course outcomes including preparation for assignments, discussions, knowledge checks, peer-review, and journals</p>
+                </div>
+            </section>
+
+            <!-- Policies Section -->
+            <section id="policies" class="section">
+                <h2>Course Policies</h2>
+
+                <div class="info-card">
+                    <h3>Late Assignments</h3>
+                    <p>Assignments must be submitted on due date.</p>
+                </div>
+
+                <div class="info-card">
+                    <h3>Participation</h3>
+                    <p>In an online course, participation in the weekly discussions/activities is essential. Make sure to log in often during the week. Start participating in the weekly discussion as soon as possible after you have had a chance to complete the weekly reading assignment.</p>
+                    <ul>
+                        <li>Initial discussion post must be made by Thursday</li>
+                        <li>Students must make discussion board posts on at least 2 days during the week</li>
+                        <li>Monitor your posts for comments</li>
+                    </ul>
+                </div>
+
+                <div class="info-card">
+                    <h3>Professional Writing</h3>
+                    <p>Assignments require error-free writing that uses standard English conventions and logical flow of organization to address topics clearly, completely, and concisely. CityU requires the use of APA style.</p>
+                </div>
+
+                <div class="info-card">
+                    <h3>University Policies</h3>
+                    <p>You are responsible for understanding and adhering to all of City University of Seattle's academic policies. The most current versions of these policies can be found in the University Catalog.</p>
+                </div>
+            </section>
+
+            <!-- Support Section -->
+            <section id="support" class="section">
+                <h2>Support Services</h2>
+
+                <div class="info-card">
+                    <h3>Disability Services Accommodations</h3>
+                    <p>Students with a documented disability who wish to request academic accommodations are encouraged to contact Disability Support Services.</p>
+                    <div class="contact-info">
+                        <p><strong>Email:</strong> disability@cityu.edu</p>
+                        <p><strong>Phone:</strong> 206.239.4752</p>
+                    </div>
+                </div>
+
+                <div class="info-card">
+                    <h3>Library Services</h3>
+                    <p>CityU librarians are available to help you find the resources and information you need to succeed in this course. Contact a CityU librarian through the Ask a Librarian service, or access library resources and services online, 24 hours a day, seven days a week.</p>
+                </div>
+
+                <div class="info-card">
+                    <h3>Smarthinking</h3>
+                    <p>As a CityU student, you have access to 10 free hours of online tutoring offered through Smarthinking, including writing support, from certified tutors 24 hours a day, seven days a week.</p>
+                    <div class="contact-info">
+                        <p><strong>Contact:</strong> help@cityu.edu for username and password</p>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script>
+        function showSection(sectionId) {
+            // Hide all sections
+            const sections = document.querySelectorAll('.section');
+            sections.forEach(section => {
+                section.classList.remove('active');
+            });
+
+            // Remove active class from all nav items
+            const navItems = document.querySelectorAll('.nav-item');
+            navItems.forEach(item => {
+                item.classList.remove('active');
+            });
+
+            // Show selected section
+            document.getElementById(sectionId).classList.add('active');
+
+            // Add active class to clicked nav item
+            event.target.classList.add('active');
+        }
+
+        function animateGrading() {
+            const progressBar = document.getElementById('progressBar');
+            const assignments = [
+                {name: 'Assignment 1', percent: 10},
+                {name: 'Assignment 2', percent: 10},
+                {name: 'Assignment 3', percent: 15},
+                {name: 'Assignment 4', percent: 15},
+                {name: 'Assignment 5', percent: 20},
+                {name: 'Quizzes', percent: 10},
+                {name: 'Activities', percent: 20}
+            ];
+
+            let currentPercent = 0;
+            let currentIndex = 0;
+
+            function updateProgress() {
+                if (currentIndex < assignments.length) {
+                    currentPercent += assignments[currentIndex].percent;
+                    progressBar.style.width = currentPercent + '%';
+                    progressBar.textContent = `${assignments[currentIndex].name}: ${currentPercent}%`;
+                    currentIndex++;
+                    
+                    if (currentIndex < assignments.length) {
+                        setTimeout(updateProgress, 800);
+                    } else {
+                        setTimeout(() => {
+                            progressBar.textContent = 'Complete: 100%';
+                        }, 500);
+                    }
+                }
+            }
+
+            // Reset animation
+            currentPercent = 0;
+            currentIndex = 0;
+            progressBar.style.width = '0%';
+            progressBar.textContent = '0%';
+            
+            // Start animation
+            setTimeout(updateProgress, 500);
+        }
+
+        // Initialize page
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('CS 151 Interactive Syllabus Loaded');
+        });
+    </script>
+</body>
+</html>
